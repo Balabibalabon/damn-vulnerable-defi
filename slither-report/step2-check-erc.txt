@@ -1,0 +1,215 @@
+########## UnstoppableVault ERC20
+# Check UnstoppableVault
+
+## Check functions
+[✓] totalSupply() is present
+	[✓] totalSupply() -> (uint256) (correct return type)
+	[✓] totalSupply() is view
+[✓] balanceOf(address) is present
+	[✓] balanceOf(address) -> (uint256) (correct return type)
+	[✓] balanceOf(address) is view
+[✓] transfer(address,uint256) is present
+	[✓] transfer(address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] transferFrom(address,address,uint256) is present
+	[✓] transferFrom(address,address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] approve(address,uint256) is present
+	[✓] approve(address,uint256) -> (bool) (correct return type)
+	[✓] Approval(address,address,uint256) is emitted
+[✓] allowance(address,address) is present
+	[✓] allowance(address,address) -> (uint256) (correct return type)
+	[✓] allowance(address,address) is view
+[✓] name() is present
+	[✓] name() -> (string) (correct return type)
+	[✓] name() is view
+[✓] symbol() is present
+	[✓] symbol() -> (string) (correct return type)
+	[✓] symbol() is view
+[✓] decimals() is present
+	[✓] decimals() -> (uint8) (correct return type)
+	[✓] decimals() is view
+
+## Check events
+[✓] Transfer(address,address,uint256) is present
+	[✓] parameter 0 is indexed
+	[✓] parameter 1 is indexed
+[✓] Approval(address,address,uint256) is present
+	[✓] parameter 0 is indexed
+	[✓] parameter 1 is indexed
+
+
+	[ ] UnstoppableVault is not protected for the ERC20 approval race condition
+########## UnstoppableVault ERC4626
+# Check UnstoppableVault
+
+## Check functions
+[✓] asset() is present
+	[ ] asset() -> (ERC20) should return address
+	[✓] asset() is view
+[✓] totalAssets() is present
+	[✓] totalAssets() -> (uint256) (correct return type)
+	[✓] totalAssets() is view
+[✓] convertToShares(uint256) is present
+	[✓] convertToShares(uint256) -> (uint256) (correct return type)
+	[✓] convertToShares(uint256) is view
+[✓] convertToAssets(uint256) is present
+	[✓] convertToAssets(uint256) -> (uint256) (correct return type)
+	[✓] convertToAssets(uint256) is view
+[✓] maxDeposit(address) is present
+	[✓] maxDeposit(address) -> (uint256) (correct return type)
+	[✓] maxDeposit(address) is view
+[✓] previewDeposit(uint256) is present
+	[✓] previewDeposit(uint256) -> (uint256) (correct return type)
+	[✓] previewDeposit(uint256) is view
+[✓] deposit(uint256,address) is present
+	[✓] deposit(uint256,address) -> (uint256) (correct return type)
+	[✓] Deposit(address,address,uint256,uint256) is emitted
+[✓] maxMint(address) is present
+	[✓] maxMint(address) -> (uint256) (correct return type)
+	[✓] maxMint(address) is view
+[✓] previewMint(uint256) is present
+	[✓] previewMint(uint256) -> (uint256) (correct return type)
+	[✓] previewMint(uint256) is view
+[✓] mint(uint256,address) is present
+	[✓] mint(uint256,address) -> (uint256) (correct return type)
+	[✓] Deposit(address,address,uint256,uint256) is emitted
+[✓] maxWithdraw(address) is present
+	[✓] maxWithdraw(address) -> (uint256) (correct return type)
+	[✓] maxWithdraw(address) is view
+[✓] previewWithdraw(uint256) is present
+	[✓] previewWithdraw(uint256) -> (uint256) (correct return type)
+	[✓] previewWithdraw(uint256) is view
+[✓] withdraw(uint256,address,address) is present
+	[✓] withdraw(uint256,address,address) -> (uint256) (correct return type)
+	[✓] Withdraw(address,address,address,uint256,uint256) is emitted
+[✓] maxRedeem(address) is present
+	[✓] maxRedeem(address) -> (uint256) (correct return type)
+	[✓] maxRedeem(address) is view
+[✓] previewRedeem(uint256) is present
+	[✓] previewRedeem(uint256) -> (uint256) (correct return type)
+	[✓] previewRedeem(uint256) is view
+[✓] redeem(uint256,address,address) is present
+	[✓] redeem(uint256,address,address) -> (uint256) (correct return type)
+	[✓] Withdraw(address,address,address,uint256,uint256) is emitted
+[✓] totalSupply() is present
+	[✓] totalSupply() -> (uint256) (correct return type)
+	[✓] totalSupply() is view
+[✓] balanceOf(address) is present
+	[✓] balanceOf(address) -> (uint256) (correct return type)
+	[✓] balanceOf(address) is view
+[✓] transfer(address,uint256) is present
+	[✓] transfer(address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] transferFrom(address,address,uint256) is present
+	[✓] transferFrom(address,address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] approve(address,uint256) is present
+	[✓] approve(address,uint256) -> (bool) (correct return type)
+	[✓] Approval(address,address,uint256) is emitted
+[✓] allowance(address,address) is present
+	[✓] allowance(address,address) -> (uint256) (correct return type)
+	[✓] allowance(address,address) is view
+[✓] name() is present
+	[✓] name() -> (string) (correct return type)
+	[✓] name() is view
+[✓] symbol() is present
+	[✓] symbol() -> (string) (correct return type)
+	[✓] symbol() is view
+[✓] decimals() is present
+	[✓] decimals() -> (uint8) (correct return type)
+	[✓] decimals() is view
+
+## Check events
+[✓] Deposit(address,address,uint256,uint256) is present
+	[✓] parameter 0 is indexed
+	[✓] parameter 1 is indexed
+[✓] Withdraw(address,address,address,uint256,uint256) is present
+	[✓] parameter 0 is indexed
+	[✓] parameter 1 is indexed
+	[✓] parameter 2 is indexed
+
+
+########## UnstoppableVault ERC2612
+# Check UnstoppableVault
+
+## Check functions
+[✓] permit(address,address,uint256,uint256,uint8,bytes32,bytes32) is present
+	[✓] permit(address,address,uint256,uint256,uint8,bytes32,bytes32) -> () (correct return type)
+[✓] nonces(address) is present
+	[✓] nonces(address) -> (uint256) (correct return type)
+	[✓] nonces(address) is view
+[✓] DOMAIN_SEPARATOR() is present
+	[✓] DOMAIN_SEPARATOR() -> (bytes32) (correct return type)
+	[✓] DOMAIN_SEPARATOR() is view
+[✓] totalSupply() is present
+	[✓] totalSupply() -> (uint256) (correct return type)
+	[✓] totalSupply() is view
+[✓] balanceOf(address) is present
+	[✓] balanceOf(address) -> (uint256) (correct return type)
+	[✓] balanceOf(address) is view
+[✓] transfer(address,uint256) is present
+	[✓] transfer(address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] transferFrom(address,address,uint256) is present
+	[✓] transferFrom(address,address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] approve(address,uint256) is present
+	[✓] approve(address,uint256) -> (bool) (correct return type)
+	[✓] Approval(address,address,uint256) is emitted
+[✓] allowance(address,address) is present
+	[✓] allowance(address,address) -> (uint256) (correct return type)
+	[✓] allowance(address,address) is view
+[✓] name() is present
+	[✓] name() -> (string) (correct return type)
+	[✓] name() is view
+[✓] symbol() is present
+	[✓] symbol() -> (string) (correct return type)
+	[✓] symbol() is view
+[✓] decimals() is present
+	[✓] decimals() -> (uint8) (correct return type)
+	[✓] decimals() is view
+
+
+########## DamnValuableToken ERC20
+# Check DamnValuableToken
+
+## Check functions
+[✓] totalSupply() is present
+	[✓] totalSupply() -> (uint256) (correct return type)
+	[✓] totalSupply() is view
+[✓] balanceOf(address) is present
+	[✓] balanceOf(address) -> (uint256) (correct return type)
+	[✓] balanceOf(address) is view
+[✓] transfer(address,uint256) is present
+	[✓] transfer(address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] transferFrom(address,address,uint256) is present
+	[✓] transferFrom(address,address,uint256) -> (bool) (correct return type)
+	[✓] Transfer(address,address,uint256) is emitted
+[✓] approve(address,uint256) is present
+	[✓] approve(address,uint256) -> (bool) (correct return type)
+	[✓] Approval(address,address,uint256) is emitted
+[✓] allowance(address,address) is present
+	[✓] allowance(address,address) -> (uint256) (correct return type)
+	[✓] allowance(address,address) is view
+[✓] name() is present
+	[✓] name() -> (string) (correct return type)
+	[✓] name() is view
+[✓] symbol() is present
+	[✓] symbol() -> (string) (correct return type)
+	[✓] symbol() is view
+[✓] decimals() is present
+	[✓] decimals() -> (uint8) (correct return type)
+	[✓] decimals() is view
+
+## Check events
+[✓] Transfer(address,address,uint256) is present
+	[✓] parameter 0 is indexed
+	[✓] parameter 1 is indexed
+[✓] Approval(address,address,uint256) is present
+	[✓] parameter 0 is indexed
+	[✓] parameter 1 is indexed
+
+
+	[ ] DamnValuableToken is not protected for the ERC20 approval race condition

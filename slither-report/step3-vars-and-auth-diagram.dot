@@ -1,0 +1,39 @@
+# Step 3 自製圖：依 slither-report/step3-vars-and-auth.txt 繪製；DVT storage、同步標籤、execute 虛線來自 audit-context/DOSSIER.md 的分析，非 Slither 產出
+// 依 step3-vars-and-auth.txt 手動繪製（非 Slither 產出）
+digraph G {
+  rankdir=LR; fontname="Microsoft JhengHei"; node[fontname="Microsoft JhengHei"]; edge[fontname="Microsoft JhengHei"];
+  label="誰能寫入什麼（依 Slither vars-and-auth 表繪製）\n紅=任何人可呼叫  藍=onlyOwner  灰=只在部署時"; labelloc=t; fontsize=18;
+
+  subgraph cluster_fn { label="呼叫的函式"; style=dashed;
+    node[shape=box style="rounded,filled"];
+    dep[label="vault.deposit / mint" fillcolor="#ffcccc"];
+    wd [label="vault.withdraw / redeem" fillcolor="#ffcccc"];
+    fl [label="vault.flashLoan\n（寫入 vault 變數：[]）" fillcolor="#ffcccc"];
+    dvt[label="DVT.transfer\n（不經過 vault！）" fillcolor="#ff6666" fontcolor=white];
+    sp [label="vault.setPause" fillcolor="#cce0ff"];
+    sf [label="vault.setFeeRecipient" fillcolor="#cce0ff"];
+    to [label="vault.transferOwnership" fillcolor="#cce0ff"];
+    ex [label="vault.execute\n（delegatecall，寫入：[] ？）" fillcolor="#cce0ff"];
+    ctor[label="constructor" fillcolor="#e0e0e0"];
+  }
+
+  subgraph cluster_vault { label="UnstoppableVault 的 storage（vars-and-auth 表只看得到這裡）"; style=filled; fillcolor="#f4f4ff";
+    node[shape=cylinder style=filled fillcolor=white];
+    S[label="totalSupply  (S)" fillcolor="#fff3b0"];
+    paused[label="_paused"]; fee[label="feeRecipient"]; own[label="owner"]; endv[label="end（immutable）"];
+  }
+
+  subgraph cluster_dvt { label="DamnValuableToken 的 storage（表上看不到！）"; style=filled; fillcolor="#fff0f0";
+    A[label="balanceOf[vault]  (A)" shape=cylinder style=filled fillcolor="#fff3b0"];
+  }
+
+  dep -> S [label="+shares"]; dep -> A [label="+assets（同步）"];
+  wd  -> S [label="-shares"]; wd  -> A [label="-assets（同步）"];
+  fl  -> A [label="借出再還回" style=dashed];
+  dvt -> A [label="只改 A！" color=red penwidth=3 fontcolor=red];
+  sp -> paused; sf -> fee; to -> own; ctor -> endv; ctor -> fee; ctor -> own;
+  ex -> paused [style=dotted label="可改任何 slot" fontcolor=gray]; ex -> own [style=dotted];
+
+  check[label="flashLoan L85\n要求 S == A" shape=diamond style=filled fillcolor="#ffe0b0"];
+  S -> check [style=bold]; A -> check [style=bold];
+}
