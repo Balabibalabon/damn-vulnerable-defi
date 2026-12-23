@@ -11,15 +11,17 @@
 | 1. 建立理解 | ✅ | `audit-context-building`（workflow 不可用，手動模擬：6 個 `function-analyzer` + 人工彙整） | [DOSSIER.md](DOSSIER.md)、[functions/](functions/) |
 | 2. 自動化掃描（`secure-workflow-guide`） | ✅ Step 1–5 | Slither、`slither-check-erc`、Slither printers、Foundry invariant testing（搭配 `property-based-testing` skill） | [../slither-report/](../slither-report/)、[PROPERTIES.md](PROPERTIES.md)、[../test/unstoppable/UnstoppableInvariant.t.sol](../test/unstoppable/UnstoppableInvariant.t.sol) |
 | 3. 驗證假設 | ✅ U1 = TRUE POSITIVE，`test_unstoppable` 過關 | `fp-check`（Deep）、PoC | [FP-CHECK-U1.md](FP-CHECK-U1.md)、[../test/unstoppable/Unstoppable.t.sol](../test/unstoppable/Unstoppable.t.sol) |
-| 4. 找同類問題 | ⏳ | `variant-analysis` | — |
+| 4. 找同類問題 | ✅ 找到 V1（偷錢，含 `mint` 入口）與 C3（空 vault 才成立） | `variant-analysis` | [VARIANTS-U1.md](VARIANTS-U1.md)、[../test/unstoppable/UnstoppableVariants.t.sol](../test/unstoppable/UnstoppableVariants.t.sol) |
 | 5. 選修 | ✅（併入 Step 4B） | `property-based-testing` | 同上 |
 
 ## 下次從這裡開始
 
-**目前位置：第 4 階段 `variant-analysis`（尚未開始）**
+**目前位置：Unstoppable 的 0–4 階段全部完成 🎉**
 
-1. 用 U1 的根因（把可被外部改變的即時餘額當成帳本）找同類問題
-2. DOSSIER Open Q#10：callback 中呼叫 `deposit`。手算顯示付 6 DVT 可拿到 10 shares，尚未用 forge 驗證
+可以選的下一步：
+1. 自己動手修補 vault（把 `totalAssets()` 改成內部帳本），再用所有 PoC 驗證
+2. 把 U1 和 V1 寫成正式的審計報告
+3. 用同一套流程挑戰下一關
 
 ### 注意
 - 每次停下來時，fp-check 的 Stop hook 都會提醒「流程未完成」。這是正常的，可以忽略，或用 `/hooks` 暫時關掉
@@ -67,6 +69,12 @@
 - 路由規則用來對抗「感覺夠用」的直覺：3 個以上元件就走 Deep
 - `receive()` 只對 ETH 有效；ERC20 轉帳時收款方的程式碼完全不會執行
 - `execute` 既是中心化風險，也是恢復手段
+
+### 階段 4
+- 先找根因再搜尋；只修症狀（刪 L85）會讓偷錢漏洞可以重複利用
+- 搜尋時一次只放寬一點
+- `mint`（公開）≠ `_mint`（internal）；wei 只是最小單位，DVT 也有 wei
+- 空的 vault 有自己的風險（inflation attack）
 
 ## 已驗證 / 已 triage
 
