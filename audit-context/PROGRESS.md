@@ -18,8 +18,10 @@
 
 **目前位置：Unstoppable 的 0–4 階段全部完成 🎉**
 
+**vault 修補完成 🎉** 修補版寫在 `src/unstoppable/UnstoppableVaultFixed.sol`（從原版複製，原版保留不動），已改用內部帳本，U1、V1、C1、C3 重測都失效；`differential-review` 結果在 [DIFF-REVIEW-VAULT-FIX.md](DIFF-REVIEW-VAULT-FIX.md)。已依審查建議停用 L86 的檢查。
+
 可以選的下一步：
-1. 自己動手修補 vault（把 `totalAssets()` 改成內部帳本），再用所有 PoC 驗證
+1. 替分支 `audit/unstoppable-fp-check` 開 PR
 2. 把 U1 和 V1 寫成正式的審計報告
 3. 用同一套流程挑戰下一關
 
