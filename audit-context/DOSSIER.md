@@ -114,4 +114,4 @@ deployer → `checkFlashLoan(100e18)` → `try vault.flashLoan(monitor, DVT, 100
 7. `try` 無 `returns` 子句時，0.8.25 是否仍對 flashLoan 回傳值做 ABI decode、失敗是否落在 catch 之外。（05）
 8. `amount == type(uint256).max` 時 transferFrom 不扣 allowance，可達性不明。（06）
 9. 未搜尋 `src/unstoppable` 與 `test` 以外是否有其他 flashLoan 呼叫者。（01）
-10. 【學習者提出，2026-12-20，未驗證】在 flashLoan callback 期間（A 被暫時壓低 amount）呼叫 `deposit`，換算出的 shares 會不會偏多？還款後 S 與 A 是否仍相等？→ 留給第 4 階段 variant-analysis。（關聯 U3、Open Q6）
+10. ✅【已實測成立，2026-12-23，見 VARIANTS-U1.md 的 V1】【學習者提出，2026-12-20】在 flashLoan callback 期間（A 被暫時壓低 amount）呼叫 `deposit`，換算出的 shares 會不會偏多？還款後 S 與 A 是否仍相等？→ 留給第 4 階段 variant-analysis。（關聯 U3、Open Q6）

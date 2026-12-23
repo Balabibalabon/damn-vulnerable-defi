@@ -1,7 +1,7 @@
 # Unstoppable 審計學習進度
 
 > 目標：學會用 Trail of Bits skill 審計合約，同時理解程式碼本身。一步一步來，每個階段先自己推理，再跑 skill 對照。
-> 最後更新：2026-12-20
+> 最後更新：2026-12-23
 
 ## 流程總覽
 
@@ -9,22 +9,31 @@
 |---|---|---|---|
 | 0. 劃定範圍 | ✅ | 人工閱讀 README 與測試、`entry-point-analyzer` | （對話中） |
 | 1. 建立理解 | ✅ | `audit-context-building`（workflow 不可用，手動模擬：6 個 `function-analyzer` + 人工彙整） | [DOSSIER.md](DOSSIER.md)、[functions/](functions/) |
-| 2. 自動化掃描（`secure-workflow-guide`） | 🟡 Step 1–4 ✅、Step 5 ⏳ | Slither、`slither-check-erc`、Slither printers、Foundry invariant testing（搭配 `property-based-testing` skill） | [../slither-report/](../slither-report/)、[PROPERTIES.md](PROPERTIES.md)、[../test/unstoppable/UnstoppableInvariant.t.sol](../test/unstoppable/UnstoppableInvariant.t.sol) |
-| 3. 驗證假設 | ⏳ | `fp-check`、寫 PoC（`test_unstoppable`） | — |
-| 4. 找同類問題 | ⏳ | `variant-analysis` | — |
+| 2. 自動化掃描（`secure-workflow-guide`） | ✅ Step 1–5 | Slither、`slither-check-erc`、Slither printers、Foundry invariant testing（搭配 `property-based-testing` skill） | [../slither-report/](../slither-report/)、[PROPERTIES.md](PROPERTIES.md)、[../test/unstoppable/UnstoppableInvariant.t.sol](../test/unstoppable/UnstoppableInvariant.t.sol) |
+| 3. 驗證假設 | ✅ U1 = TRUE POSITIVE，`test_unstoppable` 過關 | `fp-check`（Deep）、PoC | [FP-CHECK-U1.md](FP-CHECK-U1.md)、[../test/unstoppable/Unstoppable.t.sol](../test/unstoppable/Unstoppable.t.sol) |
+| 4. 找同類問題 | ✅ 找到 V1（偷錢，含 `mint` 入口）與 C3（空 vault 才成立） | `variant-analysis` | [VARIANTS-U1.md](VARIANTS-U1.md)、[../test/unstoppable/UnstoppableVariants.t.sol](../test/unstoppable/UnstoppableVariants.t.sol) |
 | 5. 選修 | ✅（併入 Step 4B） | `property-based-testing` | 同上 |
 
 ## 下次從這裡開始
 
-1. **Step 5：人工審查區域**（隱私、front-running、密碼學、DeFi 互動）→ 完成第 2 階段
-2. **第 3 階段**：用 `fp-check` 正式驗證 U1，並在 `test/unstoppable/Unstoppable.t.sol` 的 `test_unstoppable()` 寫解答
-3. **第 4 階段**：`variant-analysis`，包含 DOSSIER Open question #10（callback 中 deposit）
+**目前位置：Unstoppable 的 0–4 階段全部完成 🎉**
+
+**vault 修補完成 🎉** 修補版寫在 `src/unstoppable/UnstoppableVaultFixed.sol`（從原版複製，原版保留不動），已改用內部帳本，U1、V1、C1、C3 重測都失效；`differential-review` 結果在 [DIFF-REVIEW-VAULT-FIX.md](DIFF-REVIEW-VAULT-FIX.md)。已依審查建議停用 L86 的檢查。
+
+可以選的下一步：
+1. 替分支 `audit/unstoppable-fp-check` 開 PR
+2. 把 U1 和 V1 寫成正式的審計報告
+3. 用同一套流程挑戰下一關
+
+### 注意
+- 每次停下來時，fp-check 的 Stop hook 都會提醒「流程未完成」。這是正常的，可以忽略，或用 `/hooks` 暫時關掉
 
 ## 漏洞現況
 
 - **假設**：任何人直接 `DVT.transfer(vault, x)` → `totalAssets`（A）增加、`totalSupply`（S）不變 → flashLoan L85（等價於 S == A）永遠 revert → Monitor 的 catch 暫停 vault 並交還 ownership
 - **證據**：手算、DOSSIER U1（4 份獨立分析）、fuzzer 最小反例只需 **1 wei**
-- **尚未**：`fp-check` 正式判定、`test_unstoppable` PoC
+- **PoC**：✅ `test_unstoppable()` 已過關（2026-12-23，`token.transfer(address(vault), 1e18)`）
+- **判定**：✅ TRUE POSITIVE（6 道 gate 全過，2026-12-23）
 
 ## 每個階段學到的重點
 
@@ -42,7 +51,9 @@
 - **AI 的每條主張都要能用行號驗證**；正確性最終靠可執行的測試
 - 分類方法：Q1 打破假設需要什麼動作？Q2 untrusted actor 做得到嗎？
 
-### 階段 2
+### 階段 2（含 Step 5）
+- Step 5：先問「做了這件事能讓什麼不一樣」（獲利或 griefing 都算）；寫死的公開常數不是密碼學問題，真正要查的是繼承來的 `permit`（`ecrecover`）
+- `private` ≠ 看不到
 - 靜態分析 = 不執行、只比對模式；**沒報告 ≠ 安全**（`incorrect-equality` 只抓 `==`，漏了 `!=`）
 - Impact × Confidence；triage = 每條都要有記錄的判斷
 - 合規檢查只看**簽名**，不看**語意**（`maxDeposit` 在暫停時應回傳 0）
@@ -51,6 +62,21 @@
 - callback 的中間狀態只有借款人自己看得到（交易原子性）
 - 屬性：程式碼的條件（P2）≠ 開發者真正的目標（P1）
 - **fuzzer 只能找到動作清單組合得出的問題**：只有 vault 函式時 128,000 次呼叫找不到，加上 `DVT.transfer` 一步就找到
+
+### 階段 3
+- 正面 PoC 證明攻擊有效；負面 PoC 證明找對了原因
+- 反駁開發者時，用實測代替形容詞；修好症狀不等於修好根因
+- 呼叫鏈 ≠ 資料流；繼承的父合約不是獨立元件
+- 有規格（EIP-4626 / EIP-3156）可以對照
+- 路由規則用來對抗「感覺夠用」的直覺：3 個以上元件就走 Deep
+- `receive()` 只對 ETH 有效；ERC20 轉帳時收款方的程式碼完全不會執行
+- `execute` 既是中心化風險，也是恢復手段
+
+### 階段 4
+- 先找根因再搜尋；只修症狀（刪 L85）會讓偷錢漏洞可以重複利用
+- 搜尋時一次只放寬一點
+- `mint`（公開）≠ `_mint`（internal）；wei 只是最小單位，DVT 也有 wei
+- 空的 vault 有自己的風險（inflation attack）
 
 ## 已驗證 / 已 triage
 
